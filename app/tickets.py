@@ -50,7 +50,7 @@ async def create_ticket(payload: TicketIn, user_email: str):
         session.add(ticket)
         await session.commit()
         await session.refresh(ticket)
-        return {"id": ticket.id, "msg": "created"}
+        return {"id": ticket.id, "msg": "created."}
 
 @router.post("/upload")
 async def upload_file(file: UploadFile = File(...), user_email: str = "unknown"):
